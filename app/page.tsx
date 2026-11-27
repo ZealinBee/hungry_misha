@@ -22,60 +22,50 @@ export default function Home() {
       <MealTypeFilterProvider>
         <BlacklistProvider>
           <FavoritesProvider>
-          <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
-            <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-              <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
-                <div className="min-w-0">
-                  <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="min-h-dvh flex flex-col bg-bg text-ink">
+              <header className="border-b border-line">
+                <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+                  <h1 className="min-w-0 truncate font-serif text-lg sm:text-xl font-bold tracking-tight">
                     Misha Hungry
                   </h1>
-                  <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mt-0.5 sm:mt-1">
-                    Find student restaurant menus across Finland
-                  </p>
+                  <div className="shrink-0 flex items-center gap-0.5 md:gap-1">
+                    <FavoritesSettings />
+                    <BlacklistSettings />
+                    <MealTypeFilterSettings />
+                    <LanguageToggle />
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                  <FavoritesSettings />
-                  <BlacklistSettings />
-                  <MealTypeFilterSettings />
-                  <LanguageToggle />
-                </div>
-              </div>
-            </header>
+              </header>
 
-            <main className="max-w-6xl mx-auto px-4 py-8">
-              <div className="grid gap-8 lg:grid-cols-[380px_1fr]">
-                <aside>
-                  <RestaurantSelector
-                    selectedRestaurant={selectedRestaurant}
-                    onSelectRestaurant={setSelectedRestaurant}
-                  />
-                </aside>
+              <main className="flex-1 w-full max-w-6xl mx-auto px-4 pt-4 pb-10 lg:pt-10 lg:grid lg:grid-cols-[280px_1fr] lg:gap-14">
+                <RestaurantSelector
+                  selectedRestaurant={selectedRestaurant}
+                  onSelectRestaurant={setSelectedRestaurant}
+                />
 
-                <section className="min-h-[400px] rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6">
+                <section className="min-w-0">
                   {selectedRestaurant ? (
                     <MenuDisplay restaurant={selectedRestaurant} />
                   ) : (
-                    <div className="flex flex-col items-center justify-center h-full text-center py-16">
-                      <div className="text-6xl mb-4">🍽️</div>
-                      <h2 className="text-xl font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
-                        Select a restaurant
+                    <div className="hidden lg:block py-24 max-w-md">
+                      <h2 className="font-serif text-5xl leading-[1.1] font-bold tracking-tight">
+                        What&apos;s for lunch?
                       </h2>
-                      <p className="text-zinc-500 dark:text-zinc-400 max-w-sm">
-                        Choose a student restaurant from the list to see this week&apos;s
-                        menu.
+                      <p className="text-lg text-muted mt-4">
+                        Pick a restaurant on the left to see what it&apos;s serving
+                        today and for the rest of the week.
                       </p>
                     </div>
                   )}
                 </section>
-              </div>
-            </main>
+              </main>
 
-            <footer className="border-t border-zinc-200 dark:border-zinc-800 mt-auto">
-              <div className="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-                Data provided by Sodexo Finland and Juvenes. Prices and availability may vary.
-              </div>
-            </footer>
-          </div>
+              <footer className="border-t border-line">
+                <div className="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-faint">
+                  Menus from Sodexo, Juvenes and Campusravita. Prices and availability may vary.
+                </div>
+              </footer>
+            </div>
           </FavoritesProvider>
         </BlacklistProvider>
       </MealTypeFilterProvider>

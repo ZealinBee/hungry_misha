@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
+/* Design tokens - see DESIGN_DOC.md */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --bg: #fffefd;
+  --surface: #ffffff;
+  --soft: #f5f5f2;
+  --ink: #1a1a1a;
+  --muted: #666666;
+  --faint: #8f8f8f;
+  --line: #e5e5e5;
+  --accent: #994ea8;
+  --accent-soft: #f5edf6;
+  --danger: #c62828;
+  --danger-soft: #fbeaea;
+  --success: #2e7d32;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Soft accents per kind of food (see getMealTone) */
+  --tone-default: var(--accent);
+  --tone-plant: #3d7a4a;
+  --tone-soup: #b0661a;
+  --tone-sweet: #b54d79;
+  --tone-fresh: #2a7f78;
+  --tone-grill: #b4513a;
+  --tone-bakery: #8f7417;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0a0a0a;
+    --surface: #1a1a1a;
+    --soft: #161616;
+    --ink: #ededed;
+    --muted: #999999;
+    --faint: #777777;
+    --line: #2a2a2a;
+    --accent: #b876c4;
+    --accent-soft: #2a1d2d;
+    --danger: #ef6b6b;
+    --danger-soft: #2d1818;
+    --success: #6fbf73;
+
+    --tone-plant: #7fc08a;
+    --tone-soup: #e0a35c;
+    --tone-sweet: #e08fb2;
+    --tone-fresh: #6cc4bc;
+    --tone-grill: #e58e79;
+    --tone-bakery: #cdb45a;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-baskerville), Georgia, "Times New Roman", serif;
+
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop-in: pop-in 0.2s cubic-bezier(0, 0, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Small uppercase label used for meal types and section headings */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tinted by the --tone custom property set on the element (or an ancestor) */
+@utility tone-card {
+  background-color: color-mix(in srgb, var(--tone, var(--accent)) 8%, var(--soft));
+}
+
+@utility tone-text {
+  color: var(--tone, var(--accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

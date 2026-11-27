@@ -120,7 +120,7 @@ export function MealTypeFilterProvider({ children }: { children: ReactNode }) {
 
   const addKnownType = (type: string) => {
     if (type && !knownTypes.includes(type)) {
-      setKnownTypes((prev) => [...prev, type].sort());
+      setKnownTypes((prev) => (prev.includes(type) ? prev : [...prev, type].sort()));
     }
   };
 

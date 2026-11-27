@@ -6,8 +6,10 @@ export interface SodexoMeta {
 }
 
 export interface SodexoAdditionalDietInfo {
-  dietcodeImages: string[];
-  allergens: string;
+  dietcodeImages?: string[];
+  allergens?: string;
+  allergens_en?: string;
+  allergens_fi?: string;
 }
 
 export interface SodexoRecipe {
@@ -24,10 +26,10 @@ export interface SodexoCourse {
   title_en: string;
   category: string;
   meal_category: string | null;
-  dietcodes: string;
-  properties: string;
-  additionalDietInfo: SodexoAdditionalDietInfo;
-  price: string;
+  dietcodes?: string;
+  properties?: string;
+  additionalDietInfo?: SodexoAdditionalDietInfo;
+  price?: string;
   recipes: Record<string, SodexoRecipe>;
 }
 
@@ -40,6 +42,11 @@ export interface SodexoWeeklyMenu {
   meta: SodexoMeta;
   timeperiod: string;
   mealdates: SodexoMealDay[];
+}
+
+// Response of our own /api/menu/[restaurantId] route: one entry per upcoming day
+export interface SodexoDailyMenus {
+  days: { date: number; courses: SodexoCourse[] }[]; // date is YYYYMMDD
 }
 
 export interface Restaurant {

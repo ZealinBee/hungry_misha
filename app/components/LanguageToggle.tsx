@@ -6,27 +6,19 @@ export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 rounded-lg p-1">
-      <button
-        onClick={() => setLanguage("en")}
-        className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
-          language === "en"
-            ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
-            : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300"
-        }`}
-      >
-        EN
-      </button>
-      <button
-        onClick={() => setLanguage("fi")}
-        className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
-          language === "fi"
-            ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
-            : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300"
-        }`}
-      >
-        FI
-      </button>
+    <div className="flex items-center rounded-full bg-soft p-0.5 ml-1" role="group" aria-label="Language">
+      {(["en", "fi"] as const).map((lang) => (
+        <button
+          key={lang}
+          onClick={() => setLanguage(lang)}
+          aria-pressed={language === lang}
+          className={`h-8 w-8 sm:w-9 text-xs font-semibold uppercase rounded-full transition-colors ${
+            language === lang ? "bg-ink text-bg" : "text-muted hover:text-ink"
+          }`}
+        >
+          {lang}
+        </button>
+      ))}
     </div>
   );
 }

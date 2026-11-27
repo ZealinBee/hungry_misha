@@ -206,3 +206,18 @@ export const restaurants: Restaurant[] = [
 export const citiesWithRestaurants = [
   ...new Set(restaurants.map((r) => r.city)),
 ].sort();
+
+const PROVIDER_LABELS: Record<Restaurant["provider"], string> = {
+  sodexo: "Sodexo",
+  juvenes: "Juvenes",
+  campusravita: "Campusravita",
+};
+
+export function providerLabel(restaurant: Restaurant): string {
+  return PROVIDER_LABELS[restaurant.provider];
+}
+
+// Name without the "(Juvenes)" suffix - the provider is shown separately in the UI
+export function displayName(restaurant: Restaurant): string {
+  return restaurant.name.replace(/\s*\(Juvenes\)$/, "");
+}
